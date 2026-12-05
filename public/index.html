@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <title>Shortline — simple, fast links</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/" aria-label="Shortline home"><span class="brand-mark">s</span> shortline</a><a class="top-link" href="#how-it-works">How it works <span>↗</span></a></header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> YOUR LINKS, MADE LIGHTER</div>
+      <h1>Long story.<br><span>Short link.</span></h1>
+      <p class="intro">Turn any URL into a link worth sharing. Keep it simple, make it yours, and see where it goes.</p>
+      <form id="shorten-form" class="shorten-card">
+        <label for="url-input">Paste your long URL</label>
+        <div class="url-row"><span class="link-icon">↗</span><input id="url-input" name="url" type="url" placeholder="https://example.com/a/very/long/link" required maxlength="2048"><button type="submit" id="submit-button">Shorten it <span>→</span></button></div>
+        <details class="options"><summary><span class="plus">＋</span> Customize your link <span class="optional">OPTIONAL</span></summary>
+          <div class="option-grid"><div><label for="alias-input">Custom alias <small>1–8 letters or numbers</small></label><div class="alias-control"><span id="alias-prefix">localhost:3000/</span><input id="alias-input" name="alias" maxlength="8" pattern="[A-Za-z0-9]{1,8}" placeholder="my-link"></div></div><div><label for="expiry-input">Expires on</label><input id="expiry-input" name="expiresAt" type="datetime-local"></div></div>
+        </details>
+        <div id="form-message" class="message" role="status" aria-live="polite"></div>
+      </form>
+      <div id="result-card" class="result-card" hidden><div><span class="result-caption">YOUR SHORT LINK</span><a id="result-link" target="_blank" rel="noopener noreferrer"></a></div><button id="copy-button" class="copy-button">Copy link</button><a id="stats-link" class="stats-shortcut">View stats ↗</a></div>
+      <div class="trust-row"><span>✳</span> Fast redirects <i></i> Private by default <i></i> No account needed</div>
+    </section>
+    <section id="how-it-works" class="below-fold"><div><span class="step">01</span><h2>Make it yours</h2><p>Choose a memorable alias or let us make one for you. Add an expiry when a link should be temporary.</p></div><div><span class="step">02</span><h2>Share anywhere</h2><p>Your short link redirects straight to the destination. Redis keeps lookups snappy.</p></div><div><span class="step">03</span><h2>See the story</h2><p>Open the stats page to see total clicks, recent activity, and browser details.</p></div></section>
+    <section id="stats-section" class="stats-section" hidden><div class="stats-heading"><div><div class="eyebrow">LINK PERFORMANCE</div><h2>Click analytics</h2><p id="stats-destination"></p></div><button id="close-stats" class="close-stats" aria-label="Close analytics">×</button></div><div class="stat-number"><strong id="click-count">0</strong><span>total clicks</span></div><div class="table-wrap"><table><thead><tr><th>TIME</th><th>IP ADDRESS</th><th>USER AGENT</th></tr></thead><tbody id="click-rows"></tbody></table><p id="no-clicks" class="empty-state">No clicks yet. Share your link to get started.</p></div></section>
+  </main>
+  <footer><span>© 2026 Shortline</span><span>Small links. Big destinations.</span></footer>
+</body>
+</html>
